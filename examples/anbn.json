@@ -1,0 +1,37 @@
+
+{
+    "estados": ["q0", "q1", "q2", "q3", "q4"],
+    "alfabeto_entrada": ["a", "b"],
+    "alfabeto_fita": ["a", "b", "X", "Y", "_"],
+    "estado_inicial": "q0",
+    "estados_finais": ["q4"],
+    "transicoes": [
+        ["q0", "a", "q1", "X", "D"],
+        ["q0", "X", "q0", "X", "D"],
+        ["q0", "Y", "q3", "Y", "D"],
+
+        ["q1", "a", "q1", "a", "D"],
+        ["q1", "Y", "q1", "Y", "D"],
+        ["q1", "b", "q2", "Y", "E"],
+
+        ["q2", "a", "q2", "a", "E"],
+        ["q2", "X", "q2", "X", "E"],
+        ["q2", "Y", "q2", "Y", "E"],
+        ["q2", "_", "q0", "_", "D"],
+
+        ["q3", "Y", "q3", "Y", "D"],
+        ["q3", "_", "q4", "_", "D"]
+    ],
+    "cadeias_teste": [
+        "ab",
+        "aabb",
+        "aaabbb",
+        "aaaabbbb",
+        "aab",
+        "abb",
+        "abab",
+        "ba",
+        "",
+        "abc"
+    ]
+}

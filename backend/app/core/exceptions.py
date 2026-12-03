@@ -26,3 +26,15 @@ class MachineValidationError(TuringMachineError):
             "type": "machine_validation_error",
             "errors": list(self.errors)
         }
+
+class MachineParseError(TuringMachineError):
+    """Indica um erro na importação da máquina"""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+
+    def to_dict(self) -> dict:
+        return{
+            "type": "machine_parse_error",
+            "message": str(self)  
+        }
