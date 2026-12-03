@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from copy import deepcopy
 
+from backend.app.core.configuration import Configuration
+from backend.app.core.execution_mode import ExecutionMode
 from backend.app.core.status import SimulationStatus
 
 
@@ -15,6 +17,9 @@ class SimulationResult:
     final_state: str
     tape: dict
     reason: str | None = None
+    mode: ExecutionMode = ExecutionMode.NONE
+    history: tuple[Configuration, ...] = ()
+    history_truncated: bool = False
 
     @property
     def accepted(self) -> bool | None:
@@ -37,6 +42,22 @@ class SimulationResult:
             SimulationStatus.REJECTED
         )
 
+    @property
+    def configuration_count(self) -> int:
+        """Retorna o total de configurações armazenadas"""
+
+        return len(self.history)
+
+    @property
+    def history_complete(self) -> bool:
+        """Indica se todas as CIs foram armazenadas"""
+
+        return (
+            self.mode != ExecutionMode.NONE
+            and not self.history_truncated
+            and len(self.history) == self.steps + 1  
+        )
+
     def to_dict(self) -> dict:
         """Retorna o resultado em formato serializável."""
 
@@ -48,5 +69,13 @@ class SimulationResult:
             "steps": self.steps,
             "final_state": self.final_state,
             "tape": deepcopy(self.tape),
-            "reason": self.reason
+            "reason": self.reason,
+            "mode": self.mode.value,
+            "configuration_count": self.configuration_count,
+            "history_truncated": self.history_truncated,
+            "history_complete": self.history_complete,
+            "history": [
+                configuration.to_dict()
+                for configuration in self.history
+            ]
         }
