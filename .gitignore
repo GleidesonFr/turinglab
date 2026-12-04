@@ -1,21 +1,37 @@
+
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Ambientes virtuais
 .venv/
 venv/
+env/
 
 # Testes
 .pytest_cache/
 .coverage
 htmlcov/
 
-# Ambiente
-.env
-
-# IDE
+# Editores
 .vscode/
 .idea/
 
-# Sistema
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Sistema operacional
 .DS_Store
 Thumbs.db
+
+# Arquivos temporários
+*.log
+*.zip
+dist/
+build/
+
+# Frontend
+node_modules/

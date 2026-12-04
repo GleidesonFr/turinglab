@@ -1,0 +1,18 @@
+
+services:
+  - type: web
+    name: turinglab
+    runtime: docker
+    plan: free
+
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+
+    healthCheckPath: /health
+
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+      - key: PYTHONUTF8
+        value: "1"
