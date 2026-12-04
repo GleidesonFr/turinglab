@@ -1,0 +1,73 @@
+{
+  "estados": [
+    "scan",
+    "carry",
+    "fim"
+  ],
+  "alfabeto_entrada": [
+    "0",
+    "1"
+  ],
+  "alfabeto_fita": [
+    "0",
+    "1",
+    "_"
+  ],
+  "estado_inicial": "scan",
+  "estados_finais": [
+    "fim"
+  ],
+  "transicoes": [
+    [
+      "scan",
+      "0",
+      "scan",
+      "0",
+      "D"
+    ],
+    [
+      "scan",
+      "1",
+      "scan",
+      "1",
+      "D"
+    ],
+    [
+      "scan",
+      "_",
+      "carry",
+      "_",
+      "E"
+    ],
+    [
+      "carry",
+      "1",
+      "carry",
+      "0",
+      "E"
+    ],
+    [
+      "carry",
+      "0",
+      "fim",
+      "1",
+      "D"
+    ],
+    [
+      "carry",
+      "_",
+      "fim",
+      "1",
+      "D"
+    ]
+  ],
+  "cadeias_teste": [
+    "0",
+    "1",
+    "1011",
+    "1111",
+    "11111111",
+    "1000",
+    ""
+  ]
+}

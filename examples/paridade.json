@@ -1,0 +1,66 @@
+{
+  "estados": [
+    "par",
+    "impar",
+    "fim"
+  ],
+  "alfabeto_entrada": [
+    "0",
+    "1"
+  ],
+  "alfabeto_fita": [
+    "0",
+    "1",
+    "_"
+  ],
+  "estado_inicial": "par",
+  "estados_finais": [
+    "fim"
+  ],
+  "transicoes": [
+    [
+      "par",
+      "0",
+      "par",
+      "0",
+      "D"
+    ],
+    [
+      "par",
+      "1",
+      "impar",
+      "1",
+      "D"
+    ],
+    [
+      "impar",
+      "0",
+      "impar",
+      "0",
+      "D"
+    ],
+    [
+      "impar",
+      "1",
+      "par",
+      "1",
+      "D"
+    ],
+    [
+      "par",
+      "_",
+      "fim",
+      "_",
+      "D"
+    ]
+  ],
+  "cadeias_teste": [
+    "",
+    "0",
+    "1",
+    "1010",
+    "111",
+    "11011",
+    "102"
+  ]
+}

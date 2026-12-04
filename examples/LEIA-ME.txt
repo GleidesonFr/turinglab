@@ -1,0 +1,79 @@
+TuringLab — exemplos de teste
+Importe o JSON diretamente. Para JFLAP, informe o alfabeto e as cadeias do JSON correspondente.
+Limite de referência: 10000 passos.
+Resultados conferidos por interpretador Python independente, não pelo backend local.
+
+anbncn
+Alfabeto: ["a", "b", "c"]
+Cadeias: ["abc", "aabbcc", "aaabbbccc", "aaaabbbbcccc", "aabbbccc", "abcabc", "abcc", "acb", "", "abcd"]
+'abc': accepted, 10 passos
+'aabbcc': accepted, 29 passos
+'aaabbbccc': accepted, 58 passos
+'aaaabbbbcccc': accepted, 97 passos
+'aabbbccc': rejected, 30 passos
+'abcabc': rejected, 9 passos
+'abcc': rejected, 9 passos
+'acb': rejected, 1 passos
+'ε': rejected, 0 passos
+'abcd': invalid_input, 0 passos
+
+grafo_30_estados
+Alfabeto: ["a", "b"]
+Cadeias: ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ababababababababababababababababababababababababababababab", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", ""]
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaa': accepted, 29 passos
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaa': rejected, 28 passos
+'ababababababababababababababababababababababababababababab': accepted, 57 passos
+'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb': rejected, 30 passos
+'ε': rejected, 0 passos
+
+incremento_binario
+Alfabeto: ["0", "1"]
+Cadeias: ["0", "1", "1011", "1111", "11111111", "1000", ""]
+'0': accepted, 3 passos, fita sem brancos externos: 1
+'1': accepted, 4 passos, fita sem brancos externos: 10
+'1011': accepted, 8 passos, fita sem brancos externos: 1100
+'1111': accepted, 10 passos, fita sem brancos externos: 10000
+'11111111': accepted, 18 passos, fita sem brancos externos: 100000000
+'1000': accepted, 6 passos, fita sem brancos externos: 1001
+'ε': accepted, 2 passos, fita sem brancos externos: 1
+
+loop_infinito
+Alfabeto: ["a"]
+Cadeias: ["a", "aaa", ""]
+'a': step_limit_reached, 10000 passos
+'aaa': step_limit_reached, 10000 passos
+'ε': step_limit_reached, 10000 passos
+
+palindromos
+Alfabeto: ["a", "b"]
+Cadeias: ["", "a", "abba", "ababa", "aabbaa", "abab", "aabb", "abbaba", "abc"]
+'ε': accepted, 1 passos
+'a': accepted, 4 passos
+'abba': accepted, 25 passos
+'ababa': accepted, 36 passos
+'aabbaa': accepted, 49 passos
+'abab': rejected, 5 passos
+'aabb': rejected, 5 passos
+'abbaba': rejected, 37 passos
+'abc': invalid_input, 0 passos
+
+paridade
+Alfabeto: ["0", "1"]
+Cadeias: ["", "0", "1", "1010", "111", "11011", "102"]
+'ε': accepted, 1 passos
+'0': accepted, 2 passos
+'1': rejected, 1 passos
+'1010': accepted, 5 passos
+'111': rejected, 3 passos
+'11011': accepted, 6 passos
+'102': invalid_input, 0 passos
+
+substituicao
+Alfabeto: ["a", "b"]
+Cadeias: ["", "abba", "aaaa", "bbbb", "abab", "abc"]
+'ε': accepted, 1 passos, fita sem brancos externos: 
+'abba': accepted, 5 passos, fita sem brancos externos: baab
+'aaaa': accepted, 5 passos, fita sem brancos externos: bbbb
+'bbbb': accepted, 5 passos, fita sem brancos externos: aaaa
+'abab': accepted, 5 passos, fita sem brancos externos: baba
+'abc': invalid_input, 0 passos, fita sem brancos externos: 

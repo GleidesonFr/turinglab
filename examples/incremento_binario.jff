@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<structure>
+  <type>turing</type>
+  <automaton>
+    <state id="0" name="scan">
+      <x>150</x>
+      <y>120</y>
+      <initial />
+    </state>
+    <state id="1" name="carry">
+      <x>300</x>
+      <y>120</y>
+    </state>
+    <state id="2" name="fim">
+      <x>450</x>
+      <y>120</y>
+      <final />
+    </state>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>0</read>
+      <write>0</write>
+      <move>R</move>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>0</to>
+      <read>1</read>
+      <write>1</write>
+      <move>R</move>
+    </transition>
+    <transition>
+      <from>0</from>
+      <to>1</to>
+      <read />
+      <write />
+      <move>L</move>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>1</to>
+      <read>1</read>
+      <write>0</write>
+      <move>L</move>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>2</to>
+      <read>0</read>
+      <write>1</write>
+      <move>R</move>
+    </transition>
+    <transition>
+      <from>1</from>
+      <to>2</to>
+      <read />
+      <write>1</write>
+      <move>R</move>
+    </transition>
+  </automaton>
+</structure>

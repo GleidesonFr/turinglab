@@ -1,0 +1,35 @@
+{
+  "estados": [
+    "q0"
+  ],
+  "alfabeto_entrada": [
+    "a"
+  ],
+  "alfabeto_fita": [
+    "_",
+    "a"
+  ],
+  "estado_inicial": "q0",
+  "estados_finais": [],
+  "transicoes": [
+    [
+      "q0",
+      "a",
+      "q0",
+      "a",
+      "D"
+    ],
+    [
+      "q0",
+      "_",
+      "q0",
+      "_",
+      "D"
+    ]
+  ],
+  "cadeias_teste": [
+    "a",
+    "aaa",
+    ""
+  ]
+}

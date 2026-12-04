@@ -38,7 +38,18 @@ def test_root(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json()["version"] == "0.1.0"
+    assert response.headers["content-type"].startswith("text/html")
+    assert "<title>TuringLab" in response.text
+
+def test_api_info(client):
+
+    response = client.get("/api")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "message": "Turing Machine Simulator API",
+        "version": "0.1.0"
+    }
 
 def test_health(client):
 
