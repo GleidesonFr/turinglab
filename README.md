@@ -208,6 +208,12 @@ Para encerrar:
 
     docker compose down
 
+## Execução pelo servidor de hospedagem (simples):
+
+    https://turinglab.onrender.com/
+
+    OBS.: Espere uns 30 segundos para que o servidor carregue a aplicação
+
 ## Interface de linha de comando
 
 ### Ajuda
